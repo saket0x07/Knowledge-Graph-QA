@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Knowledge-Graph-QA: Quota-Aware Hybrid GraphRAG Workflow",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "standard",
+    "output": "archify-out/knowledge-graph-qa.workflow.html"
+  },
+  "lanes": [
+    { "id": "ui", "label": "User & API Surface" },
+    { "id": "control", "label": "Quota & Cache Control" },
+    { "id": "storage", "label": "Hybrid Storage" },
+    { "id": "retrieval", "label": "Retrieval & Synthesis" }
+  ],
+  "phases": [
+    { "id": "ingest", "label": "Ingest & Cache", "fromCol": 0, "toCol": 1 },
+    { "id": "admit", "label": "Quota & Retrieval", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "synth", "label": "Synthesize & Verify", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "control_plane", "label": "QueryCache + QuotaManager (L0-L5)", "lane": "control", "fromCol": 1, "toCol": 3, "variant": "emphasis" },
+    { "id": "stores", "label": "FAISS + Neo4j + SQLite", "lane": "storage", "fromCol": 1, "toCol": 3, "variant": "dashed" },
+    { "id": "qa_loop", "label": "Hybrid RAG + L4 Fallback", "lane": "retrieval", "fromCol": 3, "toCol": 5, "variant": "emphasis" }
+  ],
+  "mainPath": ["user_req", "cache_check", "quota_gate", "hybrid_rag", "llm_synth", "final_resp"],
+  "nodes": [
+    { "id": "user_req", "lane": "ui", "col": 0, "type": "external", "label": "User / API", "sublabel": "POST /qa/ask", "width": 136 },
+    { "id": "ingest_api", "lane": "ui", "col": 1, "type": "frontend", "label": "Ingest PDF", "sublabel": "POST /documents", "width": 136 },
+    { "id": "cache_check", "lane": "control", "col": 1, "type": "backend", "label": "QueryCache", "sublabel": "TTL + LRU (0 tokens)", "width": 136 },
+    { "id": "quota_gate", "lane": "control", "col": 2, "type": "security", "label": "QuotaManager", "sublabel": "RPM/TPM + L0-L5", "tag": "CircuitBreaker", "width": 136 },
+    { "id": "metrics_ep", "lane": "control", "col": 4, "type": "backend", "label": "GET /metrics", "sublabel": "quota + cache stats", "width": 136 },
+    { "id": "faiss_db", "lane": "storage", "col": 2, "type": "database", "label": "FAISS Index", "sublabel": "BAAI/bge-m3 vectors", "width": 136 },
+    { "id": "neo4j_db", "lane": "storage", "col": 3, "type": "database", "label": "Neo4j Graph", "sublabel": "entities + relations", "width": 136 },
+    { "id": "hybrid_rag", "lane": "retrieval", "col": 3, "type": "backend", "label": "Hybrid + RRF", "sublabel": "FAISS + BM25 + Cypher", "width": 136 },
+    { "id": "llm_synth", "lane": "retrieval", "col": 4, "type": "cloud", "label": "LLM + SSE Stream", "sublabel": "OpenRouter + Verify", "width": 136 },
+    { "id": "l4_fallback", "lane": "retrieval", "col": 5, "type": "messagebus", "label": "L4 Extractive", "sublabel": "0-token fallback", "width": 136 },
+    { "id": "final_resp", "lane": "ui", "col": 5, "type": "frontend", "label": "QA + Traces", "sublabel": "SSE + traces.jsonl", "width": 136 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "user_req", "to": "cache_check", "label": "query", "variant": "emphasis" },
+    { "id": "e2", "from": "ingest_api", "to": "cache_check", "variant": "dashed" },
+    { "id": "e3", "from": "ingest_api", "to": "faiss_db", "label": "chunks", "variant": "default" },
+    { "id": "e4", "from": "cache_check", "to": "quota_gate", "label": "miss", "variant": "emphasis" },
+    { "id": "e5", "from": "quota_gate", "to": "hybrid_rag", "label": "reserve", "variant": "emphasis" },
+    { "id": "e6", "from": "faiss_db", "to": "hybrid_rag", "variant": "dashed" },
+    { "id": "e7", "from": "neo4j_db", "to": "hybrid_rag", "variant": "dashed" },
+    { "id": "e8", "from": "hybrid_rag", "to": "llm_synth", "label": "L0-L3", "variant": "emphasis" },
+    { "id": "e9", "from": "hybrid_rag", "to": "l4_fallback", "label": "L4", "variant": "security", "role": "branch" },
+    { "id": "e10", "from": "llm_synth", "to": "final_resp", "label": "reconcile", "variant": "emphasis" },
+    { "id": "e11", "from": "l4_fallback", "to": "final_resp", "variant": "dashed" },
+    { "id": "e12", "from": "quota_gate", "to": "metrics_ep", "label": "stats", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Quota & Cache Control",
+      "items": [
+        "QueryCache serves repeated queries with 0 LLM tokens",
+        "QuotaManager reserves RPM/TPM and degrades L0 -> L4"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Resilient Synthesis",
+      "items": [
+        "CircuitBreaker trips on upstream errors to L4 Extractive Mode",
+        "GET /metrics exposes live tier, utilization, and cache hit rate"
+      ]
+    }
+  ]
+}

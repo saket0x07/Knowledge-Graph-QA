@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "command": "deliver",
+  "status": "pending",
+  "receiptId": "47cd5661-526a-415c-807b-59be7ccf5322",
+  "input": "/mnt/newvolume/PROJECTS/Knowledge-Graph-QA/archify-out/knowledge-graph-qa.workflow.json",
+  "output": "/mnt/newvolume/PROJECTS/Knowledge-Graph-QA/archify-out/knowledge-graph-qa.workflow.html"
+}

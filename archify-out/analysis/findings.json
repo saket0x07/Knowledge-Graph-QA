@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "7c599bb0e6c0000707ccbd0421ab2bcfb163a0b7",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://github.com/saket0x07/Knowledge-Graph-QA.git",
+    "language": "py",
+    "adapter": "pyright-parser@1.1.414/python-3.14",
+    "adapterRevision": 17,
+    "snapshotId": "3e608084c2e84ae12029e70a606fdef1a6dd3f4f7b4fb7c4a4f7a41603f26f69"
+  },
+  "rules": [
+    "coupling/import-cycle",
+    "coupling/cycle",
+    "coupling/hub",
+    "coupling/concentration",
+    "coupling/internal-leak",
+    "complexity/function"
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "info": 6,
+    "suppressed": 0
+  },
+  "analysis": {
+    "analyzer": {
+      "name": "@archify/code-analysis",
+      "version": "0.1.0-dev.1"
+    },
+    "language": "py",
+    "adapter": "pyright-parser@1.1.414/python-3.14",
+    "adapterRevision": 17,
+    "configDigest": "6352ac7c60ad60d648d6bc7c05bf1960a6db7ad20370d972b422f9e8c9d446a2",
+    "ruleVersions": {
+      "complexity/function": 1,
+      "coupling/concentration": 1,
+      "coupling/cycle": 2,
+      "coupling/hub": 1,
+      "coupling/import-cycle": 3,
+      "coupling/internal-leak": 1
+    },
+    "coverage": {
+      "files": 22,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "parseErrors": []
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "COMP-1026d9f78c43",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "visualize_graph in api/routes/graph.py has cyclomatic complexity 20 (84 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "api/routes/graph.py",
+        "function": "visualize_graph",
+        "line": 8,
+        "endLine": 91
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 20,
+        "nesting": 4,
+        "deepestLine": 42,
+        "length": 84
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "api/routes/graph.py"
+        ],
+        "lines": [
+          8,
+          91
+        ],
+        "sha256": "f8aacc1d583aad16af52a1bb3a10b634a03da64ed66c9dc6a11b035c6c90e674"
+      }
+    },
+    {
+      "id": "COUP-776b10809989",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "core: 4 of the other 8 modules depend on it directly or through other modules (50%). It depends on no other module, the usual shape of a shared kernel: keep it small and stable.",
+      "subject": {
+        "module": "core"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 4,
+          "direct": 2,
+          "dependencies": 0,
+          "modules": 8,
+          "share": 0.5,
+          "sample": [
+            "api-routes",
+            "db",
+            "main",
+            "services"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "core/config.py"
+        ],
+        "sha256": "69e25173f481f777e03aa7756e162d9043888b5ac3e58eaa09f25a16fa305379"
+      }
+    },
+    {
+      "id": "COUP-e81331593af6",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "api/routes has an entry point (api/routes/__init__.py), but 4 imports from 1 module reach 4 of its internal files directly.",
+      "subject": {
+        "module": "api-routes"
+      },
+      "evidence": {
+        "entries": [
+          "api/routes/__init__.py"
+        ],
+        "entrySource": "detected",
+        "internalFiles": [
+          "api/routes/documents.py",
+          "api/routes/graph.py",
+          "api/routes/qa.py",
+          "api/routes/retrieval.py"
+        ],
+        "moduleFiles": 5,
+        "consumers": [
+          "main"
+        ],
+        "viaEntry": 1,
+        "totalImports": 4,
+        "files": [
+          "main.py"
+        ],
+        "imports": [
+          {
+            "file": "main.py",
+            "line": 6,
+            "to": "api/routes/documents.py"
+          },
+          {
+            "file": "main.py",
+            "line": 6,
+            "to": "api/routes/graph.py"
+          },
+          {
+            "file": "main.py",
+            "line": 6,
+            "to": "api/routes/qa.py"
+          },
+          {
+            "file": "main.py",
+            "line": 6,
+            "to": "api/routes/retrieval.py"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "export what consumers need from api/routes/__init__.py and change the cited imports to use it",
+        "if a file is meant to be public, add it to rules.coupling.internalLeak.entries"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "api/routes/documents.py",
+          "api/routes/graph.py",
+          "api/routes/qa.py",
+          "api/routes/retrieval.py",
+          "main.py"
+        ],
+        "sha256": "8a43808e69195f5f083ee0095348b680b4b82e205fa4810369f104014b4277e8"
+      }
+    },
+    {
+      "id": "COUP-4c92614cf92c",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "db has no entry file: 3 modules import 3 of its 3 files directly (9 imports).",
+      "subject": {
+        "module": "db"
+      },
+      "evidence": {
+        "entries": [],
+        "entrySource": "none",
+        "internalFiles": [
+          "db/cypher_init.py",
+          "db/neo4j_client.py",
+          "db/sqlite_client.py"
+        ],
+        "moduleFiles": 3,
+        "consumers": [
+          "api-routes",
+          "main",
+          "services"
+        ],
+        "viaEntry": 0,
+        "totalImports": 9,
+        "files": [
+          "api/routes/documents.py",
+          "api/routes/graph.py",
+          "main.py",
+          "services/graph_builder.py",
+          "services/ingestion.py",
+          "services/retrieval.py"
+        ],
+        "imports": [
+          {
+            "file": "api/routes/documents.py",
+            "line": 6,
+            "to": "db/sqlite_client.py"
+          },
+          {
+            "file": "api/routes/graph.py",
+            "line": 3,
+            "to": "db/neo4j_client.py"
+          },
+          {
+            "file": "main.py",
+            "line": 3,
+            "to": "db/neo4j_client.py"
+          },
+          {
+            "file": "main.py",
+            "line": 4,
+            "to": "db/cypher_init.py"
+          },
+          {
+            "file": "main.py",
+            "line": 5,
+            "to": "db/sqlite_client.py"
+          },
+          {
+            "file": "services/graph_builder.py",
+            "line": 3,
+            "to": "db/neo4j_client.py"
+          },
+          {
+            "file": "services/ingestion.py",
+            "line": 7,
+            "to": "db/neo4j_client.py"
+          },
+          {
+            "file": "services/ingestion.py",
+            "line": 12,
+            "to": "db/sqlite_client.py"
+          },
+          {
+            "file": "services/retrieval.py",
+            "line": 5,
+            "to": "db/neo4j_client.py"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "add an entry file to db that re-exports what other modules use, and import from it",
+        "if deep imports are the project convention, set rules.coupling.internalLeak.entries or ignore the rule in the analysis config"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "api/routes/documents.py",
+          "api/routes/graph.py",
+          "db/cypher_init.py",
+          "db/neo4j_client.py",
+          "db/sqlite_client.py",
+          "main.py",
+          "services/graph_builder.py",
+          "services/ingestion.py",
+          "services/retrieval.py"
+        ],
+        "sha256": "894b82d1f4d2a65a3a2aaee74d7fb451bcf1506189914c83c3d6a4eaca876b36"
+      }
+    },
+    {
+      "id": "COUP-33d2beafe95b",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "services has an entry point (services/__init__.py), but 5 imports from 1 module reach 3 of its internal files directly.",
+      "subject": {
+        "module": "services"
+      },
+      "evidence": {
+        "entries": [
+          "services/__init__.py"
+        ],
+        "entrySource": "detected",
+        "internalFiles": [
+          "services/generation.py",
+          "services/ingestion.py",
+          "services/retrieval.py"
+        ],
+        "moduleFiles": 7,
+        "consumers": [
+          "api-routes"
+        ],
+        "viaEntry": 5,
+        "totalImports": 5,
+        "files": [
+          "api/routes/documents.py",
+          "api/routes/qa.py",
+          "api/routes/retrieval.py"
+        ],
+        "imports": [
+          {
+            "file": "api/routes/documents.py",
+            "line": 5,
+            "to": "services/ingestion.py"
+          },
+          {
+            "file": "api/routes/documents.py",
+            "line": 43,
+            "to": "services/ingestion.py",
+            "lazy": true
+          },
+          {
+            "file": "api/routes/qa.py",
+            "line": 5,
+            "to": "services/retrieval.py"
+          },
+          {
+            "file": "api/routes/qa.py",
+            "line": 6,
+            "to": "services/generation.py"
+          },
+          {
+            "file": "api/routes/retrieval.py",
+            "line": 5,
+            "to": "services/retrieval.py"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "export what consumers need from services/__init__.py and change the cited imports to use it",
+        "if a file is meant to be public, add it to rules.coupling.internalLeak.entries"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "api/routes/documents.py",
+          "api/routes/qa.py",
+          "api/routes/retrieval.py",
+          "services/generation.py",
+          "services/ingestion.py",
+          "services/retrieval.py"
+        ],
+        "sha256": "6df7fe72fa3b25460dacfa285c1ef1b2bb301863fd369cf6bcc61ea64cbee646"
+      }
+    },
+    {
+      "id": "COUP-b81952731c91",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "utils has an entry point (utils/__init__.py), but 1 import from 1 module reach 1 of its internal files directly.",
+      "subject": {
+        "module": "utils"
+      },
+      "evidence": {
+        "entries": [
+          "utils/__init__.py"
+        ],
+        "entrySource": "detected",
+        "internalFiles": [
+          "utils/parsers.py"
+        ],
+        "moduleFiles": 2,
+        "consumers": [
+          "services"
+        ],
+        "viaEntry": 1,
+        "totalImports": 1,
+        "files": [
+          "services/ingestion.py"
+        ],
+        "imports": [
+          {
+            "file": "services/ingestion.py",
+            "line": 5,
+            "to": "utils/parsers.py"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "export what consumers need from utils/__init__.py and change the cited imports to use it",
+        "if a file is meant to be public, add it to rules.coupling.internalLeak.entries"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "services/ingestion.py",
+          "utils/parsers.py"
+        ],
+        "sha256": "117f251a2f3c4a717634ff3c9d47aa068cb59cdeb7bbe8ae7d46f489654bcf36"
+      }
+    }
+  ]
+}

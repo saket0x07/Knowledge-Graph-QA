@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "7c599bb0e6c0000707ccbd0421ab2bcfb163a0b7",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://github.com/saket0x07/Knowledge-Graph-QA.git",
+    "language": "py",
+    "adapter": "pyright-parser@1.1.414/python-3.14",
+    "adapterRevision": 17,
+    "snapshotId": "3e608084c2e84ae12029e70a606fdef1a6dd3f4f7b4fb7c4a4f7a41603f26f69"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 1
+  },
+  "modules": [
+    {
+      "id": "api",
+      "label": "api",
+      "path": "api",
+      "files": 1,
+      "loc": 1,
+      "fanIn": 1,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "api/__init__.py"
+      ]
+    },
+    {
+      "id": "api-routes",
+      "label": "api/routes",
+      "path": "api/routes",
+      "files": 5,
+      "loc": 209,
+      "fanIn": 1,
+      "fanOut": 2,
+      "instability": 0.667,
+      "entry": [
+        "api/routes/__init__.py",
+        "api/routes/documents.py",
+        "api/routes/graph.py"
+      ]
+    },
+    {
+      "id": "core",
+      "label": "core",
+      "path": "core",
+      "files": 1,
+      "loc": 17,
+      "fanIn": 2,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "core/config.py"
+      ]
+    },
+    {
+      "id": "db",
+      "label": "db",
+      "path": "db",
+      "files": 3,
+      "loc": 119,
+      "fanIn": 3,
+      "fanOut": 1,
+      "instability": 0.25,
+      "entry": [
+        "db/neo4j_client.py",
+        "db/sqlite_client.py",
+        "db/cypher_init.py"
+      ]
+    },
+    {
+      "id": "main",
+      "label": "main.py",
+      "path": "",
+      "files": 1,
+      "loc": 41,
+      "fanIn": 0,
+      "fanOut": 3,
+      "instability": 1,
+      "entry": [
+        "main.py"
+      ]
+    },
+    {
+      "id": "models",
+      "label": "models",
+      "path": "models",
+      "files": 1,
+      "loc": 27,
+      "fanIn": 1,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "models/schema.py"
+      ]
+    },
+    {
+      "id": "services",
+      "label": "services",
+      "path": "services",
+      "files": 7,
+      "loc": 550,
+      "fanIn": 1,
+      "fanOut": 4,
+      "instability": 0.8,
+      "entry": [
+        "services/__init__.py",
+        "services/ingestion.py",
+        "services/retrieval.py"
+      ]
+    },
+    {
+      "id": "ui",
+      "label": "ui.py",
+      "path": "",
+      "files": 1,
+      "loc": 406,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "ui.py"
+      ]
+    },
+    {
+      "id": "utils",
+      "label": "utils",
+      "path": "utils",
+      "files": 2,
+      "loc": 27,
+      "fanIn": 1,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "utils/__init__.py",
+        "utils/parsers.py"
+      ]
+    }
+  ],
+  "fileModules": {
+    "api/__init__.py": "api",
+    "api/routes/__init__.py": "api-routes",
+    "api/routes/documents.py": "api-routes",
+    "api/routes/graph.py": "api-routes",
+    "api/routes/qa.py": "api-routes",
+    "api/routes/retrieval.py": "api-routes",
+    "core/config.py": "core",
+    "db/cypher_init.py": "db",
+    "db/neo4j_client.py": "db",
+    "db/sqlite_client.py": "db",
+    "main.py": "main",
+    "models/schema.py": "models",
+    "services/__init__.py": "services",
+    "services/extraction.py": "services",
+    "services/generation.py": "services",
+    "services/graph_builder.py": "services",
+    "services/ingestion.py": "services",
+    "services/retrieval.py": "services",
+    "services/vector_store.py": "services",
+    "ui.py": "ui",
+    "utils/__init__.py": "utils",
+    "utils/parsers.py": "utils"
+  },
+  "edges": [
+    {
+      "from": "api-routes",
+      "to": "db",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "api/routes/documents.py",
+          "line": 6,
+          "to": "db/sqlite_client.py"
+        },
+        {
+          "file": "api/routes/graph.py",
+          "line": 3,
+          "to": "db/neo4j_client.py"
+        }
+      ]
+    },
+    {
+      "from": "api-routes",
+      "to": "services",
+      "weight": 10,
+      "kinds": {
+        "eager": 8,
+        "implicit": 5,
+        "lazy": 2,
+        "static": 10
+      },
+      "evidence": [
+        {
+          "file": "api/routes/documents.py",
+          "line": 5,
+          "to": "services/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "api/routes/documents.py",
+          "line": 5,
+          "to": "services/ingestion.py"
+        },
+        {
+          "file": "api/routes/documents.py",
+          "line": 43,
+          "to": "services/__init__.py",
+          "lazy": true,
+          "implicit": true
+        },
+        {
+          "file": "api/routes/documents.py",
+          "line": 43,
+          "to": "services/ingestion.py",
+          "lazy": true
+        },
+        {
+          "file": "api/routes/qa.py",
+          "line": 5,
+          "to": "services/__init__.py",
+          "implicit": true
+        }
+      ]
+    },
+    {
+      "from": "db",
+      "to": "core",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "db/neo4j_client.py",
+          "line": 2,
+          "to": "core/config.py"
+        }
+      ]
+    },
+    {
+      "from": "main",
+      "to": "api",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "implicit": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "main.py",
+          "line": 6,
+          "to": "api/__init__.py",
+          "implicit": true
+        }
+      ]
+    },
+    {
+      "from": "main",
+      "to": "api-routes",
+      "weight": 5,
+      "kinds": {
+        "eager": 5,
+        "implicit": 1,
+        "static": 5
+      },
+      "evidence": [
+        {
+          "file": "main.py",
+          "line": 6,
+          "to": "api/routes/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "main.py",
+          "line": 6,
+          "to": "api/routes/documents.py"
+        },
+        {
+          "file": "main.py",
+          "line": 6,
+          "to": "api/routes/graph.py"
+        },
+        {
+          "file": "main.py",
+          "line": 6,
+          "to": "api/routes/qa.py"
+        },
+        {
+          "file": "main.py",
+          "line": 6,
+          "to": "api/routes/retrieval.py"
+        }
+      ]
+    },
+    {
+      "from": "main",
+      "to": "db",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "main.py",
+          "line": 3,
+          "to": "db/neo4j_client.py"
+        },
+        {
+          "file": "main.py",
+          "line": 4,
+          "to": "db/cypher_init.py"
+        },
+        {
+          "file": "main.py",
+          "line": 5,
+          "to": "db/sqlite_client.py"
+        }
+      ]
+    },
+    {
+      "from": "services",
+      "to": "core",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "services/extraction.py",
+          "line": 7,
+          "to": "core/config.py"
+        },
+        {
+          "file": "services/retrieval.py",
+          "line": 6,
+          "to": "core/config.py"
+        }
+      ]
+    },
+    {
+      "from": "services",
+      "to": "db",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "static": 4
+      },
+      "evidence": [
+        {
+          "file": "services/graph_builder.py",
+          "line": 3,
+          "to": "db/neo4j_client.py"
+        },
+        {
+          "file": "services/ingestion.py",
+          "line": 7,
+          "to": "db/neo4j_client.py"
+        },
+        {
+          "file": "services/ingestion.py",
+          "line": 12,
+          "to": "db/sqlite_client.py"
+        },
+        {
+          "file": "services/retrieval.py",
+          "line": 5,
+          "to": "db/neo4j_client.py"
+        }
+      ]
+    },
+    {
+      "from": "services",
+      "to": "models",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "static": 4
+      },
+      "evidence": [
+        {
+          "file": "services/extraction.py",
+          "line": 6,
+          "to": "models/schema.py"
+        },
+        {
+          "file": "services/graph_builder.py",
+          "line": 2,
+          "to": "models/schema.py"
+        },
+        {
+          "file": "services/ingestion.py",
+          "line": 6,
+          "to": "models/schema.py"
+        },
+        {
+          "file": "services/vector_store.py",
+          "line": 4,
+          "to": "models/schema.py"
+        }
+      ]
+    },
+    {
+      "from": "services",
+      "to": "utils",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "implicit": 1,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "services/ingestion.py",
+          "line": 5,
+          "to": "utils/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "services/ingestion.py",
+          "line": 5,
+          "to": "utils/parsers.py"
+        }
+      ]
+    }
+  ],
+  "unresolved": {
+    "external": 52,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

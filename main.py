@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from db.neo4j_client import get_neo4j_client
 from db.cypher_init import init_db_schema
 from db.sqlite_client import init_sqlite_db
-from api.routes import documents, retrieval, qa, graph
+from api.routes import documents, retrieval, qa, graph, metrics
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -35,6 +35,7 @@ app.include_router(documents.router)
 app.include_router(retrieval.router)
 app.include_router(qa.router)
 app.include_router(graph.router)
+app.include_router(metrics.router)
 
 if __name__ == "__main__":
     import uvicorn
